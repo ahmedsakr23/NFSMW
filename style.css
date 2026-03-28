@@ -1,0 +1,292 @@
+:root {
+  --bg: #0f172a;
+  --panel: #111827;
+  --panel-soft: #1f2937;
+  --accent: #38bdf8;
+  --accent-2: #22c55e;
+  --danger: #ef4444;
+  --text: #e5e7eb;
+  --muted: #94a3b8;
+  --road: #2b2f36;
+  --line: #f8fafc;
+  --grass: #14532d;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: radial-gradient(circle at top, #1e293b, var(--bg));
+  color: var(--text);
+}
+
+.game-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 320px 1fr;
+}
+
+.panel {
+  background: rgba(17, 24, 39, 0.95);
+  padding: 24px;
+  border-left: 1px solid rgba(255,255,255,0.08);
+}
+
+h1 {
+  margin-top: 0;
+  font-size: 2rem;
+}
+.subtitle {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 24px 0;
+}
+.stat-card {
+  background: var(--panel-soft);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px;
+  padding: 14px;
+}
+.stat-card span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+}
+.stat-card strong {
+  font-size: 1.5rem;
+}
+
+.controls-box {
+  background: var(--panel-soft);
+  padding: 16px;
+  border-radius: 14px;
+}
+.controls-box ul {
+  margin: 0;
+  padding-inline-start: 20px;
+  line-height: 1.9;
+}
+
+.buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+button {
+  border: none;
+  border-radius: 12px;
+  padding: 12px 16px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 700;
+  transition: transform 0.15s ease, opacity 0.2s ease;
+}
+button:hover { transform: translateY(-2px); }
+#startBtn, #overlayStartBtn, #restartBtn {
+  background: linear-gradient(135deg, var(--accent), #2563eb);
+  color: white;
+}
+#muteBtn { background: #f59e0b; color: #111827; }
+
+.game-area {
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+#gameContainer {
+  position: relative;
+  width: min(420px, 92vw);
+  height: min(760px, 88vh);
+  overflow: hidden;
+  border-radius: 24px;
+  border: 4px solid rgba(255,255,255,0.08);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  background: linear-gradient(to bottom, #60a5fa 0 22%, var(--grass) 22% 100%);
+}
+
+.sky-decor {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 22%;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255,255,255,0.8) 0 20px, transparent 21px),
+    radial-gradient(circle at 68% 24%, rgba(255,255,255,0.75) 0 16px, transparent 17px),
+    radial-gradient(circle at 76% 28%, rgba(255,255,255,0.65) 0 20px, transparent 21px);
+}
+
+.grass {
+  position: absolute;
+  top: 22%;
+  bottom: 0;
+  width: 20%;
+  background: repeating-linear-gradient(
+    to bottom,
+    #14532d 0 50px,
+    #166534 50px 100px
+  );
+}
+.grass.left { right: 0; }
+.grass.right { left: 0; }
+
+#road {
+  position: absolute;
+  top: 22%;
+  bottom: 0;
+  left: 20%;
+  right: 20%;
+  background: var(--road);
+  overflow: hidden;
+}
+
+#laneLines {
+  position: absolute;
+  inset: 0;
+}
+
+.lane-line {
+  position: absolute;
+  width: 10px;
+  height: 80px;
+  background: var(--line);
+  left: calc(50% - 5px);
+  border-radius: 8px;
+  opacity: 0.92;
+}
+
+.car {
+  position: absolute;
+  width: 56px;
+  height: 110px;
+  border-radius: 14px;
+}
+
+.car::before,
+.car::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 24px;
+  background: #0f172a;
+  border-radius: 6px;
+  top: 12px;
+  box-shadow: 0 62px 0 #0f172a;
+}
+.car::before { right: -6px; }
+.car::after { left: -6px; }
+
+.player {
+  bottom: 20px;
+  right: calc(50% - 28px);
+  background: linear-gradient(180deg, #f43f5e, #be123c);
+  box-shadow: inset 0 -10px rgba(0,0,0,0.2);
+}
+.player::marker { content: none; }
+.player .windshield, .enemy .windshield { display: none; }
+
+.player::selection, .enemy::selection { background: transparent; }
+
+.player::before, .player::after,
+.enemy::before, .enemy::after { box-shadow: 0 62px 0 #111827; }
+
+.player:after,
+.player:before,
+.enemy:after,
+.enemy:before { pointer-events: none; }
+
+.player::part(cabin) { display: none; }
+
+.enemy {
+  top: -130px;
+  background: linear-gradient(180deg, #facc15, #ca8a04);
+}
+.enemy.alt1 { background: linear-gradient(180deg, #22c55e, #15803d); }
+.enemy.alt2 { background: linear-gradient(180deg, #a855f7, #7e22ce); }
+.enemy.alt3 { background: linear-gradient(180deg, #fb923c, #ea580c); }
+
+.car::after,
+.car::before {
+  z-index: 2;
+}
+
+.car > .glass {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  height: 24px;
+  background: rgba(191, 219, 254, 0.75);
+  border-radius: 8px;
+}
+.car > .hood {
+  position: absolute;
+  top: 42px;
+  left: 8px;
+  right: 8px;
+  bottom: 10px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.12);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(2, 6, 23, 0.65);
+  backdrop-filter: blur(4px);
+  z-index: 10;
+}
+.hidden { display: none; }
+.visible { display: grid; }
+
+.overlay-card {
+  width: min(90%, 340px);
+  background: rgba(15, 23, 42, 0.95);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 20px;
+  padding: 24px;
+  text-align: center;
+}
+.overlay-card h2 { margin-top: 0; }
+.overlay-card p { color: var(--text); line-height: 1.8; }
+.overlay-card .tip { color: var(--accent); }
+.overlay-card.danger { border-color: rgba(239,68,68,0.45); }
+
+.mobile-controls {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: none;
+  gap: 14px;
+  z-index: 12;
+}
+.mobile-controls button {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.8);
+  color: white;
+  font-size: 1.5rem;
+  border: 1px solid rgba(255,255,255,0.12);
+}
+
+@media (max-width: 920px) {
+  .game-shell { grid-template-columns: 1fr; }
+  .panel { border-left: none; border-bottom: 1px solid rgba(255,255,255,0.08); }
+}
+
+@media (max-width: 640px) {
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .mobile-controls { display: flex; }
+  #gameContainer { height: 78vh; }
+}

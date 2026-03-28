@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لعبة سباق سيارات</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="game-shell">
+    <aside class="panel right-panel">
+      <h1>سباق السيارات</h1>
+      <p class="subtitle">تفادى السيارات، اجمع النقاط، وحقق أفضل رقم.</p>
+
+      <div class="stats">
+        <div class="stat-card">
+          <span>النقاط</span>
+          <strong id="score">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>أفضل نتيجة</span>
+          <strong id="bestScore">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>اللفات</span>
+          <strong id="laps">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>السرعة</span>
+          <strong id="speed">1</strong>
+        </div>
+      </div>
+
+      <div class="controls-box">
+        <h2>التحكم</h2>
+        <ul>
+          <li>⬅️ ➡️ للتحرك</li>
+          <li>مسافة / Enter لبدء اللعب</li>
+          <li>R لإعادة التشغيل</li>
+          <li>M كتم / تشغيل الصوت</li>
+        </ul>
+      </div>
+
+      <div class="buttons">
+        <button id="startBtn">ابدأ السباق</button>
+        <button id="muteBtn">كتم الصوت</button>
+      </div>
+    </aside>
+
+    <main class="game-area">
+      <div id="gameContainer">
+        <div class="sky-decor"></div>
+        <div class="grass left"></div>
+        <div class="grass right"></div>
+        <div id="road">
+          <div id="laneLines"></div>
+          <div id="playerCar" class="car player"></div>
+        </div>
+
+        <div id="startOverlay" class="overlay visible">
+          <div class="overlay-card">
+            <h2>جاهز للانطلاق؟</h2>
+            <p>اختر توقيتك وتحكم بسيارتك لتتفادى الاصطدامات.</p>
+            <p class="tip">كل لفة تزيد السرعة والتحدي.</p>
+            <button id="overlayStartBtn">ابدأ الآن</button>
+          </div>
+        </div>
+
+        <div id="gameOverOverlay" class="overlay hidden">
+          <div class="overlay-card danger">
+            <h2>انتهى السباق</h2>
+            <p>نتيجتك: <strong id="finalScore">0</strong></p>
+            <p>عدد اللفات: <strong id="finalLaps">0</strong></p>
+            <button id="restartBtn">إعادة اللعب</button>
+          </div>
+        </div>
+
+        <div class="mobile-controls">
+          <button id="leftBtn" aria-label="يسار">◀</button>
+          <button id="rightBtn" aria-label="يمين">▶</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
